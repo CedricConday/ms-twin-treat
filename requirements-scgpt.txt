@@ -9,15 +9,15 @@
 # numpy. The `scgpt` package itself is not needed -- scripts/scgpt_model.py
 # re-implements the encoder in plain torch (it pins flash-attn and an old torch).
 #
-# The extra index serves CPU-only torch wheels (torch==2.9.1 resolves to
-# 2.9.1+cpu there). Without it pip falls back to the PyPI wheel, which works
+# The extra index serves CPU-only torch wheels (torch==2.13.0 resolves to
+# 2.13.0+cpu there). Without it pip falls back to the PyPI wheel, which works
 # but pulls several GB of CUDA libraries.
 #
 # Checkpoints are not pip-installable and are git-ignored (~156 MB / ~205 MB):
 #   https://huggingface.co/perturblab/scgpt-blood  -> data/cache/scgpt/blood/
 #   https://huggingface.co/perturblab/scgpt-human  -> data/cache/scgpt/human/
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.9.1
+torch==2.13.0
 # numpy<2.1 as in claims/B2-SCGPT/NOTES §6, where the published embeddings were made.
 numpy==2.0.2
 scipy==1.14.1
